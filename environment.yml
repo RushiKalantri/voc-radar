@@ -1,0 +1,20 @@
+name: voc-radar
+channels:
+"  - conda-forge"
+"  - defaults"
+dependencies:
+"  - python=3.12"
+"  - pip"
+"  - pip:"
+"      - pandas"
+"      - numpy"
+"      - scikit-learn"
+"      - hdbscan"
+"      - umap-learn"
+"      - nltk"
+"      - sentence-transformers"
+"      - bertopic"
+"      - duckdb"
+"      - pyyaml"
+"      - streamlit"
+"      - rich"

@@ -1,0 +1,38 @@
+paths:
+  processed_reviews: profiles/uber/data/processed/reviews.parquet
+  model_dir: profiles/uber/models/bertopic
+  exports_dir: profiles/uber/outputs/exports
+  alerts_dir: profiles/uber/outputs/alerts
+
+ingest:
+  datetime_col: timestamp
+  text_col: text
+  rating_col: rating
+  product_col: product
+  source_col: source
+  id_col: review_id
+  min_chars: 20
+  drop_langs: []
+  lowercase: true
+
+modeling:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  clustering_backend: bertopic
+  min_topic_size: 30
+  umap_n_neighbors: 15
+  umap_n_components: 5
+  hdbscan_min_cluster_size: 30
+  nr_topics: auto
+  top_n_words: 10
+
+scoring:
+  weights: {reach: 0.35, impact: 0.35, severity: 0.20, effort: 0.10}
+  default_effort: 3
+  effort_mapping_csv: ""
+  vader_neg_threshold: 0.2
+  strong_language_terms: ["crash","broken","fraud","useless","scam","refund"]
+
+alerts:
+  lookback_days: 30
+  zscore_threshold: 2.0
+  min_topic_count: 10
